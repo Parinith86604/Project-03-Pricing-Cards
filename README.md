@@ -2,7 +2,7 @@
 
 A modern, accessible, and responsive SaaS pricing card component featuring interactive Monthly/Yearly billing toggles, prominent Popular plan highlighting, smooth hover micro-interactions, and mobile-first column re-ordering.
 
-Built strictly according to the **InternCircle Project 03** specifications.
+Built strictly according to the **InternCircle Project 03** specifications with the signature project color palette.
 
 ---
 
@@ -13,41 +13,40 @@ Built strictly according to the **InternCircle Project 03** specifications.
 
 ---
 
+## 🎨 Color Palette
+
+| Name | Hex Code | Purpose |
+| :--- | :--- | :--- |
+| **Jet Black** | `#090B10` | App background canvas & radial glow backdrop |
+| **Charcoal** | `#111720` | Card surface container |
+| **Cerulean Blue** | `#007BA7` | Active toggle switcher, brand primary |
+| **Bright Blue** | `#38B8E2` | Currency symbols, feature checkmarks, badges & borders |
+| **Neon Rose** | `#FF2E74` | Popular plan border, ribbon badge, primary CTA button |
+
+---
+
 ## ✨ Features & Requirements Implemented
 
 1. **Three Clear Plans**:
    - **Starter**: Essential tools for individual creators and solo builders ($19/mo or $180/yr).
-   - **Pro (Most Popular)**: Enhanced package for growing teams and creators ($49/mo or $470/yr, ~20% discount).
+   - **Pro (Most Popular)**: Elevated package with Neon Rose gradient ribbon badge, glowing border, and primary CTA ($49/mo or $470/yr, ~20% discount).
    - **Team**: Full collaboration suite with enterprise security and governance ($99/mo or $950/yr, ~20% discount).
 2. **Interactive Billing Cycle Toggle**:
    - Real semantic `<button>` elements with dynamic `aria-pressed` attributes.
    - Smooth numerical price transition and unit swapping between `"per month"` and `"per year"`.
    - Data stored in clean HTML attributes (`data-monthly` and `data-yearly`) without hardcoding numbers in JavaScript.
 3. **Highlighted Popular Plan**:
-   - Elevated card styling with distinctive colored border (`#6366f1`), subtle scaling, and enhanced shadow.
+   - Elevated card styling with distinctive Neon Rose border (`#FF2E74`), subtle scaling, and glowing shadow.
    - Floating gradient ribbon badge (`Popular`) positioned at top right.
 4. **Smooth Hover & Micro-Interactions**:
-   - Smooth `translateY(-6px)` card elevation and deeper dynamic drop shadows (`0 16px 32px rgba(15, 23, 42, .15)`).
+   - Smooth `translateY(-6px)` card elevation and deeper dynamic drop shadows (`0 20px 45px rgba(0, 0, 0, 0.65)`).
    - Wrapped in `@media (prefers-reduced-motion: reduce)` to respect user accessibility preferences.
 5. **Mobile-First Responsive Layout**:
    - **Desktop (≥ 800px)**: 3-column balanced CSS Grid.
    - **Tablet / Mobile (< 800px down to 360px)**: Clean single-column vertical stack with **Popular plan automatically placed first** (`order: -1`).
 6. **Accessibility & Contrast**:
-   - Strict WCAG 2.1 AA text contrast compliance (minimum 4.5:1 ratio across all text and buttons).
+   - Strict WCAG 2.1 AA text contrast compliance across all text and buttons.
    - Keyboard navigable with high-visibility `:focus-visible` outline rings.
-
----
-
-## 🎨 Color Palette & Contrast Ratios
-
-| Element | Color Code | Contrast Ratio | Compliance |
-| :--- | :--- | :--- | :--- |
-| **Canvas Background** | `#F8FAFC` | Background | — |
-| **Card Surface** | `#FFFFFF` | Background | — |
-| **Heading Text** | `#0F172A` | 13.9 : 1 | WCAG AAA |
-| **Muted Description** | `#475569` | 4.8 : 1 | WCAG AA |
-| **Brand Primary / Toggle** | `#4F46E5` | 4.6 : 1 | WCAG AA |
-| **Check Icons** | `#10B981` | 3.2 : 1 | Graphical component |
 
 ---
 
@@ -56,7 +55,7 @@ Built strictly according to the **InternCircle Project 03** specifications.
 ```
 Project-03-Pricing-Cards/
 ├── index.html       # Semantic HTML5 markup with pricing data attributes
-├── styles.css       # Responsive CSS Grid, custom properties, hover & media queries
+├── styles.css       # Signature dark UI styling, CSS Grid, hover & media queries
 ├── script.js        # Accessible toggle controller for billing periods
 └── README.md        # Comprehensive documentation and test verification report
 ```
@@ -78,7 +77,7 @@ All criteria from the InternCircle Project 03 Guide were verified via headless a
 | Check | Requirement | Result |
 | :--- | :--- | :--- |
 | **Plan Content** | 3 clear plans with 5 distinct features each | **PASSED** |
-| **Popular Highlight** | Pro plan highlighted with ribbon badge and colored border | **PASSED** |
+| **Popular Highlight** | Pro plan highlighted with ribbon badge and Neon Rose border | **PASSED** |
 | **Billing Toggle** | Switches prices ($19/$49/$99 ↔ $180/$470/$950) & labels ("per month" ↔ "per year") | **PASSED** |
 | **Data Attributes** | Prices sourced purely from `data-monthly` / `data-yearly` | **PASSED** |
 | **Reduced Motion** | `@media (prefers-reduced-motion: reduce)` disables transform | **PASSED** |
@@ -101,8 +100,5 @@ All criteria from the InternCircle Project 03 Guide were verified via headless a
    ```bash
    # Using Python 3:
    python -m http.server 3000
-
-   # Or using Node:
-   npx serve .
    ```
 3. Open `http://localhost:3000` in your web browser.
