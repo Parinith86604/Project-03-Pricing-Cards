@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simple, predictable pricing designed to scale with your team. Toggle between monthly and yearly billing to save up to 20%.">
+  <title>Responsive Product Pricing Cards | SaaS Plans</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page-wrapper">
+    <section class="pricing-section" aria-labelledby="pricing-heading">
+      <div class="pricing-header">
+        <span class="badge-pill">Pricing Plans</span>
+        <h2 id="pricing-heading">Predictable pricing designed to scale</h2>
+        <p class="pricing-subtitle">
+          Choose the best plan for your needs. Switch between monthly and annual billing anytime.
+        </p>
+
+        <!-- Billing Toggle -->
+        <div class="toggle-wrapper" role="group" aria-label="Billing cycle switcher">
+          <div class="toggle-container">
+            <button id="monthly" class="toggle-btn active" type="button" aria-pressed="true">
+              Monthly
+            </button>
+            <button id="yearly" class="toggle-btn" type="button" aria-pressed="false">
+              Yearly <span class="discount-badge">Save ~20%</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pricing Cards Grid -->
+      <div class="cards-grid">
+        
+        <!-- Starter Plan -->
+        <article class="card card--starter" aria-labelledby="plan-starter-title">
+          <div class="card-header">
+            <h3 id="plan-starter-title" class="plan-title">Starter</h3>
+            <p class="plan-desc">Essential tools for individuals and solo makers getting started.</p>
+          </div>
+          
+          <div class="card-price-box">
+            <div class="price-row">
+              <span class="currency" aria-hidden="true">$</span>
+              <span class="price" data-monthly="19" data-yearly="180">19</span>
+            </div>
+            <span class="unit">per month</span>
+          </div>
+
+          <button class="cta-btn cta-btn--outline" type="button" aria-label="Get started with Starter plan">
+            Get Started
+          </button>
+
+          <div class="card-features">
+            <p class="features-label">Starter includes:</p>
+            <ul class="features-list">
+              <li>
+                <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span>Up to 3 active projects</span>
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span>5 GB cloud storage</span>
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span>Standard analytics reporting</span>
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span>Community email support</span>
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span>REST API read access</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Pro Plan (Most Popular) -->
+        <article class="card card--popular" aria-labelledby="plan-pro-title">
+          <div class="ribbon-badge" aria-label="Most popular plan">Popular</div>
+          
+          <div class="card-header">
+            <h3 id="plan-pro-title" class="plan-title">Pro</h3>
+            <p class="plan-desc">For growing creators & teams requiring powerful features.</p>
+          </div>
+          
+          <div class="card-price-box">
+            <div class="price-row">
+              <span class="currency" aria-hidden="true">$</span>
+              <span class="price" data-monthly="49" data-yearly="470">49</span>
+            </div>
+            <span class="unit">per month</span>
+          </div>
+
+          <button class="cta-btn cta-btn--primary" type="button" aria-label="Start free trial with Pro plan">
+            Start Free Trial
+          </button>
+
+          <div class="card-features">
+            <p class="features-label">Pro includes everything in Starter plus:</p>
+            <ul class="features-list">
+              <li>
+                <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span>Unlimited active projects</span>
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span>100 GB cloud storage</span>
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span>Advanced real-time metrics</span>
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span>Priority 24/7 chat support</span>
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span>Full API & webhook integrations</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Team Plan -->
+        <article class="card card--team" aria-labelledby="plan-team-title">
+          <div class="card-header">
+            <h3 id="plan-team-title" class="plan-title">Team</h3>
+            <p class="plan-desc">Complete collaboration suite with enterprise security and governance.</p>
+          </div>
+          
+          <div class="card-price-box">
+            <div class="price-row">
+              <span class="currency" aria-hidden="true">$</span>
+              <span class="price" data-monthly="99" data-yearly="950">99</span>
+            </div>
+            <span class="unit">per month</span>
+          </div>
+
+          <button class="cta-btn cta-btn--outline" type="button" aria-label="Contact sales or purchase Team plan">
+            Contact Sales
+          </button>
+
+          <div class="card-features">
+            <p class="features-label">Team includes everything in Pro plus:</p>
+            <ul class="features-list">
+              <li>
+                <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span>Unlimited workspaces & seats</span>
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span>1 TB high-speed cloud storage</span>
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span>Role-based access & audit logs</span>
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span>Dedicated account manager & SLA</span>
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span>Custom SAML SSO & data residency</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

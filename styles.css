@@ -1,0 +1,428 @@
+/* ==========================================================================
+   Responsive Product Pricing Cards
+   Designed according to InternCircle Project 03 specifications
+   ========================================================================== */
+
+/* Design Tokens & CSS Variables */
+:root {
+  --color-bg: #f8fafc;
+  --color-card-bg: #ffffff;
+  --color-text-main: #0f172a;       /* 13.9:1 contrast against white */
+  --color-text-muted: #475569;      /* 4.8:1 contrast against white (WCAG AA compliant) */
+  --color-primary: #4f46e5;         /* Indigo 600 */
+  --color-primary-hover: #4338ca;   /* Indigo 700 */
+  --color-primary-light: #eef2ff;   /* Indigo 50 */
+  --color-border: #e2e8f0;          /* Slate 200 */
+  --color-border-popular: #6366f1;  /* Indigo 500 */
+  --color-accent-badge: #4338ca;    /* Deep Indigo for ribbon */
+  --color-accent-badge-text: #ffffff;
+  --color-discount: #059669;        /* Emerald 600 */
+  --color-discount-bg: #d1fae5;     /* Emerald 100 */
+  --color-check: #10b981;           /* Emerald 500 */
+
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+  --shadow-card: 0 4px 6px -1px rgba(15, 23, 42, 0.06), 0 2px 4px -2px rgba(15, 23, 42, 0.06);
+  --shadow-popular: 0 10px 25px -5px rgba(79, 70, 229, 0.15), 0 8px 10px -6px rgba(79, 70, 229, 0.1);
+  --shadow-hover: 0 16px 32px rgba(15, 23, 42, 0.15);
+}
+
+/* Base Reset & Typography */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--color-bg);
+  color: var(--color-text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Page Layout */
+.page-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4rem 1.5rem;
+}
+
+.pricing-section {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header Area */
+.pricing-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 3.5rem auto;
+}
+
+.badge-pill {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: var(--radius-full);
+  margin-bottom: 1rem;
+}
+
+.pricing-header h2 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: var(--color-text-main);
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  margin-bottom: 1rem;
+}
+
+.pricing-subtitle {
+  font-size: 1.0625rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+/* Billing Toggle Switcher */
+.toggle-wrapper {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.toggle-container {
+  display: inline-flex;
+  align-items: center;
+  background-color: #e2e8f0;
+  padding: 0.35rem;
+  border-radius: var(--radius-full);
+  position: relative;
+  border: 1px solid #cbd5e1;
+}
+
+.toggle-btn {
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  padding: 0.55rem 1.25rem;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.toggle-btn:hover {
+  color: var(--color-text-main);
+}
+
+.toggle-btn.active {
+  background-color: #ffffff;
+  color: var(--color-text-main);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+}
+
+.discount-badge {
+  background-color: var(--color-discount-bg);
+  color: var(--color-discount);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.02em;
+}
+
+/* Cards Grid */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+/* Card Styling */
+.card {
+  position: relative;
+  background-color: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem 2rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Popular Card Highlight */
+.card--popular {
+  border: 2px solid var(--color-border-popular);
+  box-shadow: var(--shadow-popular);
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+  transform: scale(1.02);
+}
+
+.card--popular:hover {
+  transform: scale(1.02) translateY(-6px);
+}
+
+/* Ribbon Badge for Popular Plan */
+.ribbon-badge {
+  position: absolute;
+  top: -14px;
+  right: 24px;
+  background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-full);
+  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.35);
+}
+
+/* Card Header */
+.plan-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+  margin-bottom: 0.5rem;
+}
+
+.plan-desc {
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+  min-height: 2.8rem;
+  line-height: 1.45;
+}
+
+/* Price Box */
+.card-price-box {
+  margin: 1.75rem 0 2rem 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.price-row {
+  display: inline-flex;
+  align-items: flex-start;
+}
+
+.currency {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+  line-height: 1;
+  margin-top: 0.35rem;
+  margin-right: 0.15rem;
+}
+
+.price {
+  font-size: 3.25rem;
+  font-weight: 800;
+  color: var(--color-text-main);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  transition: opacity 0.15s ease-in-out;
+}
+
+.unit {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+/* Call to Action Buttons */
+.cta-btn {
+  width: 100%;
+  padding: 0.875rem 1.25rem;
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  border: 1px solid transparent;
+}
+
+.cta-btn--outline {
+  background-color: transparent;
+  border-color: #cbd5e1;
+  color: var(--color-text-main);
+}
+
+.cta-btn--outline:hover {
+  background-color: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+.cta-btn--primary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+}
+
+.cta-btn--primary:hover {
+  background-color: var(--color-primary-hover);
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
+}
+
+/* Card Features */
+.card-features {
+  margin-top: 2rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.features-label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  margin-bottom: 1.15rem;
+}
+
+.features-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.features-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.9375rem;
+  color: var(--color-text-main);
+  line-height: 1.4;
+}
+
+.check-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--color-check);
+  flex-shrink: 0;
+  margin-top: 0.05rem;
+}
+
+/* Accessibility & Focus Styles */
+button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Reduced Motion Preference Check */
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+  .card:hover {
+    transform: none;
+  }
+  .card--popular {
+    transform: none;
+  }
+  .card--popular:hover {
+    transform: none;
+  }
+  .toggle-btn,
+  .cta-btn,
+  .price {
+    transition: none;
+  }
+}
+
+/* Responsive Breakpoints */
+/* Requirements: On screens below 800px stack cards in a single column and put the Popular plan first */
+@media (max-width: 800px) {
+  .page-wrapper {
+    padding: 3rem 1.25rem;
+  }
+
+  .pricing-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .pricing-header h2 {
+    font-size: 1.875rem;
+  }
+
+  .cards-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* Put the Popular plan first when stacked */
+  .card--popular {
+    order: -1;
+    transform: none;
+  }
+
+  .card--popular:hover {
+    transform: translateY(-6px);
+  }
+}
+
+/* Mobile Screens (e.g. 360px) */
+@media (max-width: 480px) {
+  .page-wrapper {
+    padding: 2rem 1rem;
+  }
+
+  .pricing-header h2 {
+    font-size: 1.625rem;
+  }
+
+  .toggle-btn {
+    padding: 0.5rem 0.85rem;
+    font-size: 0.875rem;
+  }
+
+  .discount-badge {
+    display: none; /* Keep toggle clean on extremely small viewports */
+  }
+
+  .card {
+    padding: 2rem 1.25rem;
+  }
+
+  .price {
+    font-size: 2.75rem;
+  }
+}
