@@ -6,10 +6,7 @@ Built strictly according to the **InternCircle Project 03** specifications with 
 
 ---
 
-## 🚀 Live Demo & Links
-
-- **GitHub Repository**: [https://github.com/Parinith86604/Project-03-Pricing-Cards](https://github.com/Parinith86604/Project-03-Pricing-Cards)
-- **Live Deployment**: [https://parinith86604.github.io/Project-03-Pricing-Cards/](https://parinith86604.github.io/Project-03-Pricing-Cards/)
+Live Demo: [View Live Project](https://parinith86604.github.io/Project-03-Pricing-Cards/)
 
 ---
 
@@ -57,7 +54,7 @@ Project-03-Pricing-Cards/
 ├── index.html       # Semantic HTML5 markup with pricing data attributes
 ├── styles.css       # Signature dark UI styling, CSS Grid, hover & media queries
 ├── script.js        # Accessible toggle controller for billing periods
-└── README.md        # Comprehensive documentation and test verification report
+└── README.md        # Project documentation and test verification report
 ```
 
 ---
@@ -91,14 +88,9 @@ All criteria from the InternCircle Project 03 Guide were verified via headless a
 
 ## 💻 Local Setup & Execution
 
-1. Clone or download this repository:
-   ```bash
-   git clone https://github.com/Parinith86604/Project-03-Pricing-Cards.git
-   cd Project-03-Pricing-Cards
-   ```
-2. Open `index.html` directly in any modern browser, or run a local server:
+1. Open `index.html` directly in any modern browser, or run a local server:
    ```bash
    # Using Python 3:
    python -m http.server 3000
    ```
-3. Open `http://localhost:3000` in your web browser.
+2. Open `http://localhost:3000` in your web browser.
